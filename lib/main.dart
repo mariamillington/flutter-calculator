@@ -30,24 +30,33 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   String _result = '';
 
   void _onPressed(String value) {
-    setState(() {
-      if (value == 'C') {
-        _expression = '';
-        _result = '';
-      } else if (value == '=') {
-        try {
-          final exp = Expression.parse(_expression);
-          final evaluator = const ExpressionEvaluator();
-          final evalResult = evaluator.eval(exp, {});
-          _result = evalResult.toString();
-        } catch (e) {
-          _result = 'Error';
-        }
-      } else {
-        _expression += value;
+  setState(() {
+    if (value == 'C') {
+      _expression = '';
+      _result = '';
+    } else if (value == 'x^2') {
+      try {
+        final exp = Expression.parse(_expression.isEmpty ? '0' : _expression);
+        final evaluator = const ExpressionEvaluator();
+        final evalResult = evaluator.eval(exp, {}) as num;
+        _result = (evalResult * evalResult).toString();
+      } catch (_) {
+        _result = 'Error';
       }
-    });
-  }
+    } else if (value == '=') {
+      try {
+        final exp = Expression.parse(_expression.isEmpty ? '0' : _expression);
+        final evaluator = const ExpressionEvaluator();
+        final evalResult = evaluator.eval(exp, {});
+        _result = evalResult.toString();
+      } catch (_) {
+        _result = 'Error';
+      }
+    } else {
+      _expression += value;
+    }
+  });
+}
 
   @override
   Widget build(BuildContext context) {
@@ -55,8 +64,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       '7','8','9','/',
       '4','5','6','*',
       '1','2','3','-',
-      '0','C','=','+'
+      '0','C','=','+', 
+      'x^2'
     ];
+
 
     return Scaffold(
       appBar: AppBar(title: const Text('Calculator — Maria Millington')),
